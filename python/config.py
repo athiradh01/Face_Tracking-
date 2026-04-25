@@ -40,3 +40,4 @@ RECONNECT_DELAY = 2             # Seconds between reconnection attempts
 # ── Display ───────────────────────────────────────────
 SHOW_PREVIEW = True         # Show OpenCV preview window
 PREVIEW_WINDOW_NAME = "Face Tracker"
+MINI_PREVIEW_SCALE = 0.25   # PIP raw feed size relative to main window (0–1)

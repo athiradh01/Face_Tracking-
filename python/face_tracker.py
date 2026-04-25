@@ -218,6 +218,24 @@ def draw_preview(frame: np.ndarray, faces, angle: int, state: int):
     return frame
 
 
+def draw_pip(display: np.ndarray, raw: np.ndarray, scale: float = 0.25):
+    """Overlay a small raw camera feed in the bottom-right corner."""
+    h, w = display.shape[:2]
+    pip_w = int(w * scale)
+    pip_h = int(h * scale)
+    pip = cv2.resize(raw, (pip_w, pip_h))
+
+    pad = 10
+    y1, y2 = h - pip_h - pad, h - pad
+    x1, x2 = w - pip_w - pad, w - pad
+
+    cv2.rectangle(display, (x1 - 2, y1 - 18), (x2 + 2, y2 + 2), (255, 255, 255), 2)
+    display[y1:y2, x1:x2] = pip
+    cv2.putText(display, "LIVE", (x1 + 4, y1 - 4),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.4, (255, 255, 255), 1)
+    return display
+
+
 # ═══════════════════════════════════════════════════════
 #  Main Loop
 # ═══════════════════════════════════════════════════════
@@ -296,7 +314,9 @@ def main():
 
             # ── Preview ────────────────────────────
             if show_preview:
+                raw_frame = frame.copy()
                 display = draw_preview(frame.copy(), faces, angle, state)
+                draw_pip(display, raw_frame, cfg.MINI_PREVIEW_SCALE)
 
                 # FPS counter
                 fps_counter += 1
